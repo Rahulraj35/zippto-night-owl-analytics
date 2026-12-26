@@ -17,7 +17,7 @@ By **Rahul Raj** ([`Rahulraj35`](https://github.com/Rahulraj35)) · Data period:
 | **1-Page CFO Decision Memo (PDF / MD)** | [`reports/zippto_cfo_memo.pdf`](reports/zippto_cfo_memo.pdf) · [`reports/cfo_memo.md`](reports/cfo_memo.md) |
 | **Executed Jupyter Notebook** | [`notebooks/zippto_night_owl_analysis.ipynb`](notebooks/zippto_night_owl_analysis.ipynb) |
 | **DuckDB SQL Pipeline & Queries** | [`sql/01_clean_and_model.sql`](sql/01_clean_and_model.sql) · [`sql/02_twelve_questions.sql`](sql/02_twelve_questions.sql) · [`sql/03_unit_economics.sql`](sql/03_unit_economics.sql) · [`sql/04_experiment_and_bonus.sql`](sql/04_experiment_and_bonus.sql) |
-| **Live Streamlit Dashboard** | Deployable in 2 clicks on Streamlit Community Cloud (`app.py`) — *link added after deploy* |
+| **Live Streamlit Dashboard** | [**zippto-night-owl-analytics.streamlit.app**](https://zippto-night-owl-analytics-9hxfwyqvanajo2qjnr6pns.streamlit.app/) *(public, live)* |
 
 ---
 
