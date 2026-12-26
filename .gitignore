@@ -1,0 +1,16 @@
+# Large local artifacts regenerated via src/pipeline.py
+data/processed/zippto.duckdb
+data/raw/extracted/orders.csv
+data/raw/extracted/customers.csv
+data/raw/extracted/experiment_assignment.csv
+
+# Python / IDE / OS
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.DS_Store
+Thumbs.db
+.streamlit/secrets.toml

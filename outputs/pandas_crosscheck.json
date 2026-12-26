@@ -1,0 +1,114 @@
+[
+  {
+    "check": "Q01 delivered_all_16w",
+    "sql": 316981,
+    "pandas": 316981.0,
+    "diff": 0.0,
+    "match": true
+  },
+  {
+    "check": "Q02 bengaluru_net_gmv",
+    "sql": 32123771.74,
+    "pandas": 32123771.74,
+    "diff": 0.0,
+    "match": true
+  },
+  {
+    "check": "Q03 night_share_pct",
+    "sql": 16.8904,
+    "pandas": 16.8904,
+    "diff": 9e-06,
+    "match": true
+  },
+  {
+    "check": "Q04 night_aov",
+    "sql": 475.08,
+    "pandas": 475.076,
+    "diff": 0.004028,
+    "match": true
+  },
+  {
+    "check": "Q04 day_aov",
+    "sql": 575.3,
+    "pandas": 575.3008,
+    "diff": 0.000771,
+    "match": true
+  },
+  {
+    "check": "Q05 night_ontime_pct",
+    "sql": 80.3122,
+    "pandas": 80.3122,
+    "diff": 3e-05,
+    "match": true
+  },
+  {
+    "check": "Q05 day_ontime_pct",
+    "sql": 66.584,
+    "pandas": 66.584,
+    "diff": 1.6e-05,
+    "match": true
+  },
+  {
+    "check": "Q06 night_cm_per_order",
+    "sql": -21.52,
+    "pandas": -21.5218,
+    "diff": 0.001775,
+    "match": true
+  },
+  {
+    "check": "Q06 day_cm_per_order",
+    "sql": 97.17,
+    "pandas": 97.1743,
+    "diff": 0.004278,
+    "match": true
+  },
+  {
+    "check": "Q07 worst_city",
+    "sql": "Hyderabad",
+    "pandas": "Hyderabad",
+    "diff": 0.0,
+    "match": true
+  },
+  {
+    "check": "Q08 night_repeat_pct",
+    "sql": 85.7159,
+    "pandas": 85.7159,
+    "diff": 2.1e-05,
+    "match": true
+  },
+  {
+    "check": "Q09 night_refund_rate_pct",
+    "sql": 2.7188,
+    "pandas": 2.7188,
+    "diff": 4.8e-05,
+    "match": true
+  },
+  {
+    "check": "Q09 day_refund_rate_pct",
+    "sql": 1.8104,
+    "pandas": 1.8104,
+    "diff": 2e-06,
+    "match": true
+  },
+  {
+    "check": "Q10 dup_rows_removed",
+    "sql": 3702,
+    "pandas": 3702.0,
+    "diff": 0.0,
+    "match": true
+  },
+  {
+    "check": "Q11 utc_raw_rows",
+    "sql": 102224.0,
+    "pandas": 102224.0,
+    "diff": 0.0,
+    "match": true
+  },
+  {
+    "check": "Q12 exp_pct_lift",
+    "sql": 14.855,
+    "pandas": 14.855,
+    "diff": 2e-06,
+    "match": true
+  }
+]

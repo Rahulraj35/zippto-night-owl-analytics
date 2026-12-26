@@ -1,0 +1,220 @@
+{
+  "raw_total_rows": 340249,
+  "exact_all_col_dups": 1133,
+  "duplicate_order_id_rows_removed": 3702,
+  "dup_breakdown": [
+    {
+      "status": "CANCELLED",
+      "is_test": false,
+      "removed_rows": 101
+    },
+    {
+      "status": "CANCELLED",
+      "is_test": true,
+      "removed_rows": 1
+    },
+    {
+      "status": "DELIVERED",
+      "is_test": false,
+      "removed_rows": 3461
+    },
+    {
+      "status": "DELIVERED",
+      "is_test": true,
+      "removed_rows": 16
+    },
+    {
+      "status": "REFUNDED",
+      "is_test": false,
+      "removed_rows": 123
+    }
+  ],
+  "dup_diff_counts": {
+    "total_pairs": 3702,
+    "diff_city_spelling": 1794,
+    "diff_ts_format": 1547,
+    "diff_true_ist_instant": 0
+  },
+  "utc_raw_rows": 102224,
+  "utc_delivered_unique_rows": 94603,
+  "utc_ist_boundary_shifts_post_launch": {
+    "false_night_shifted_to_day": 3302,
+    "hidden_night_shifted_from_day": 8769,
+    "crossed_launch_date_sep28": 171
+  },
+  "city_variants_raw_rows": 102359,
+  "city_mapping_counts": [
+    {
+      "city_raw": "Bengaluru",
+      "city": "Bengaluru",
+      "raw_rows": 80300
+    },
+    {
+      "city_raw": "bengaluru ",
+      "city": "Bengaluru",
+      "raw_rows": 11624
+    },
+    {
+      "city_raw": "Bangalore",
+      "city": "Bengaluru",
+      "raw_rows": 11578
+    },
+    {
+      "city_raw": "BLR",
+      "city": "Bengaluru",
+      "raw_rows": 11501
+    },
+    {
+      "city_raw": "Gurugram",
+      "city": "Gurugram",
+      "raw_rows": 42640
+    },
+    {
+      "city_raw": "Gurgaon",
+      "city": "Gurugram",
+      "raw_rows": 9228
+    },
+    {
+      "city_raw": "gurugram",
+      "city": "Gurugram",
+      "raw_rows": 9088
+    },
+    {
+      "city_raw": "Hyderabad",
+      "city": "Hyderabad",
+      "raw_rows": 42111
+    },
+    {
+      "city_raw": "hyderabad ",
+      "city": "Hyderabad",
+      "raw_rows": 9041
+    },
+    {
+      "city_raw": "Hyd",
+      "city": "Hyderabad",
+      "raw_rows": 9035
+    },
+    {
+      "city_raw": "Mumbai",
+      "city": "Mumbai",
+      "raw_rows": 72839
+    },
+    {
+      "city_raw": "Bombay",
+      "city": "Mumbai",
+      "raw_rows": 15687
+    },
+    {
+      "city_raw": "mumbai",
+      "city": "Mumbai",
+      "raw_rows": 15577
+    }
+  ],
+  "test_raw_rows": 917,
+  "test_unique_rows": 900,
+  "refunds_raw_rows": 10128,
+  "refunds_unique_rows": 10005,
+  "refunds_cross_launch_boundary": 33,
+  "refunds_post_nov22": 36,
+  "refunds_in_04_05_ist": 899,
+  "cancelled_raw_rows": 8793,
+  "cancelled_unique_real_rows": 8661,
+  "final_delivered_all_16w": 316981,
+  "post_launch_delivered": 173726,
+  "post_launch_night": 29343,
+  "post_launch_day": 144383,
+  "store_nights_total": 896,
+  "store_nights_zero_orders": 0,
+  "waterfall": [
+    {
+      "stage": "Raw orders.csv rows",
+      "rows": 340249,
+      "delta": 0
+    },
+    {
+      "stage": "Remove duplicate order_ids",
+      "rows": 336547,
+      "delta": -3702
+    },
+    {
+      "stage": "Remove QA / test orders",
+      "rows": 335647,
+      "delta": -900
+    },
+    {
+      "stage": "Collapse refund (-R) rows onto orders",
+      "rows": 325642,
+      "delta": -10005
+    },
+    {
+      "stage": "Exclude cancelled orders",
+      "rows": 316981,
+      "delta": -8661
+    }
+  ],
+  "impact_before_vs_after": {
+    "naive_night_share_pct": 13.73,
+    "clean_night_share_pct": 16.89,
+    "naive_delivered_gmv_inr": 181599936.46,
+    "clean_net_gmv_all_16w_inr": 176256652.75,
+    "naive_aov_all_rows_inr": 538.1,
+    "clean_aov_delivered_all_16w_inr": 566.69
+  },
+  "issues": [
+    {
+      "issue": "Duplicate order rows (exact + cross-system)",
+      "severity": "Critical",
+      "raw_rows_affected": 3702,
+      "detail": "3,702 duplicate order_id rows removed (1,133 exact all-column duplicates; 1,794 pairs differed in city spelling and 1,547 pairs differed in source_system/UTC-vs-IST format, with 0 differing in true IST instant).",
+      "fix": "Normalize city and convert timestamps to IST, then deduplicate on order_id (ROW_NUMBER preferring app over legacy_pos).",
+      "before_count": 340249,
+      "after_count": 336547
+    },
+    {
+      "issue": "Mixed UTC & IST timestamps (legacy_pos vs app)",
+      "severity": "Critical",
+      "raw_rows_affected": 102224,
+      "detail": "102,224 raw rows (30.0% of all rows) from legacy_pos carry ISO-8601 UTC timestamps ending in 'Z'. Among delivered orders post-launch, 8,769 real night orders (29.9% of all night orders) appeared as daytime in raw UTC, 3,302 morning orders appeared as night, and 171 crossed the Sep 28 launch cutoff.",
+      "fix": "Detect trailing 'Z' / legacy_pos and add +05:30 to convert every timestamp to IST before assigning hour bands and launch flags.",
+      "before_count": 102224,
+      "after_count": 0
+    },
+    {
+      "issue": "Non-standard city spellings & trailing spaces",
+      "severity": "High",
+      "raw_rows_affected": 102359,
+      "detail": "13 raw variants mapped to 4 canonical cities (102,359 raw rows non-canonical, including 'Bombay', 'Bangalore', 'BLR', 'Gurgaon', 'Hyd', lowercase variants, and trailing spaces on 'bengaluru ' / 'hyderabad ').",
+      "fix": "Trim whitespace, lowercase, and apply explicit canonical city mapping. Verified 0 mismatches vs stores.csv, riders.csv, and customers.csv.",
+      "before_count": 13,
+      "after_count": 4,
+      "mismatches_after": 0
+    },
+    {
+      "issue": "QA / test orders (is_test = TRUE)",
+      "severity": "High",
+      "raw_rows_affected": 917,
+      "detail": "917 raw test rows (900 unique after dedup: 870 delivered, 30 cancelled). All carry order_id T*, customer_id 'C_TEST_QA', and gmv = \u20b91.00 (including 168 deduped rows with \u20b975 discount on \u20b91 GMV!).",
+      "fix": "Exclude all rows where is_test = TRUE (also eliminates 100% of orphan customer_ids and discount > GMV anomalies).",
+      "before_count": 336547,
+      "after_count": 335647
+    },
+    {
+      "issue": "Refunds stored as separate negative-GMV rows",
+      "severity": "Critical",
+      "raw_rows_affected": 10128,
+      "detail": "10,128 raw refund rows (10,005 unique after dedup), order_id formatted as '<orig_id>-R', all logged exactly 6.0 hours after delivery. 33 pre-launch orders had refunds stamped on Sep 28, 36 Nov 22 orders had refunds stamped on Nov 23, and 899 landed at 04:00\u201305:59 IST.",
+      "fix": "Strip '-R' suffix, deduplicate, and LEFT JOIN refund_gmv back onto the original delivered order_id so refunds align with order date/hour/city/group.",
+      "before_count": 335647,
+      "after_count": 325642
+    },
+    {
+      "issue": "Cancelled orders (unfulfilled)",
+      "severity": "Medium",
+      "raw_rows_affected": 8793,
+      "detail": "8,793 raw cancelled rows (8,661 unique non-test). All have NULL delivered_minutes. Excluded from delivered-order KPIs per brief, retained separately in fct_orders_cancelled for cancellation-rate diagnostics.",
+      "fix": "Filter status = 'DELIVERED' for main analytical fact table; keep cancelled orders in separate diagnostic table (4.10% night vs 2.49% day cancel rate).",
+      "before_count": 325642,
+      "after_count": 316981
+    }
+  ]
+}
